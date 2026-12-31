@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../app.dart';
 import '../theme/app_theme.dart';
+import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -46,20 +48,38 @@ class _LoginScreenState extends State<LoginScreen> {
     return null;
   }
 
-  void _handleLogin() {
+  Future<void> _handleLogin() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
+    final prefs = await SharedPreferences.getInstance();
+    final savedEmail = prefs.getString('registered_email');
+    final savedPassword = prefs.getString('registered_password');
+
+    if (savedEmail != null && savedPassword != null) {
+      final email = _emailController.text.trim();
+      final password = _passwordController.text;
+      if (email != savedEmail || password != savedPassword) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Invalid email or password.')),
+        );
+        return;
+      }
+    }
+
+    if (!mounted) return;
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(builder: (_) => const HomeShell()),
     );
   }
 
-  void _handleRegister() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Registration flow will be available soon.'),
-      ),
+  Future<void> _handleRegister() async {
+    final registeredEmail = await Navigator.of(context).push<String>(
+      MaterialPageRoute<String>(builder: (_) => const RegisterScreen()),
     );
+    if (registeredEmail != null && registeredEmail.isNotEmpty) {
+      _emailController.text = registeredEmail;
+    }
   }
 
   @override
