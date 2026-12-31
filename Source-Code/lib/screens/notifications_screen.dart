@@ -107,7 +107,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         child: ListView.separated(
           padding: const EdgeInsets.all(16),
           itemCount: _notifications.length,
-          separatorBuilder: (_, __) => const SizedBox(height: 10),
+          separatorBuilder: (_, _) => const SizedBox(height: 10),
           itemBuilder: (context, index) {
             final item = _notifications[index];
             final isRead = _readIds.contains(item.id);

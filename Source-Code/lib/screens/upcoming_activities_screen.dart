@@ -119,7 +119,7 @@ class _UpcomingActivitiesScreenState extends State<UpcomingActivitiesScreen> {
           child: ListView.separated(
             padding: const EdgeInsets.all(16),
             itemCount: _activities.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 10),
+            separatorBuilder: (_, _) => const SizedBox(height: 10),
             itemBuilder: (context, index) {
               final item = _activities[index];
               final isMeeting = item.type == 'Meeting';

@@ -72,6 +72,7 @@ class _AddMeetingScreenState extends State<AddMeetingScreen> {
 
     setState(() => _isSaving = true);
 
+    final formattedTime = _selectedTime!.format(context);
     final prefs = await SharedPreferences.getInstance();
     final existing = prefs.getStringList('saved_meetings') ?? <String>[];
 
@@ -79,7 +80,7 @@ class _AddMeetingScreenState extends State<AddMeetingScreen> {
       'title': _titleController.text.trim(),
       'description': _descriptionController.text.trim(),
       'date': _formatDate(_selectedDate!),
-      'time': _selectedTime!.format(context),
+      'time': formattedTime,
       'location': _locationController.text.trim(),
     };
 
