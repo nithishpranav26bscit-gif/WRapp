@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../theme/app_theme.dart';
 import 'add_meeting_screen.dart';
+import 'meeting_detail_screen.dart';
 
 class CalendarScreen extends StatefulWidget {
   const CalendarScreen({super.key});
@@ -185,6 +186,22 @@ class _CalendarScreenState extends State<CalendarScreen> {
                       time: meeting.time,
                       location: meeting.location,
                       tag: meeting.tag,
+                      onTap: () async {
+                        final changed = await Navigator.of(context).push<bool>(
+                          MaterialPageRoute<bool>(
+                            builder: (_) => MeetingDetailScreen(
+                              title: meeting.title,
+                              dateText: _formatDate(meeting.date),
+                              time: meeting.time,
+                              location: meeting.location,
+                              tag: meeting.tag,
+                            ),
+                          ),
+                        );
+                        if (changed == true) {
+                          await _loadSavedMeetings();
+                        }
+                      },
                     ),
                   )),
           ],
@@ -218,6 +235,7 @@ class _MeetingDetailCard extends StatelessWidget {
     required this.time,
     required this.location,
     required this.tag,
+    required this.onTap,
   });
 
   final String day;
@@ -226,6 +244,7 @@ class _MeetingDetailCard extends StatelessWidget {
   final String time;
   final String location;
   final String tag;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -233,8 +252,11 @@ class _MeetingDetailCard extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
         child: Row(
           children: [
             Container(
@@ -304,6 +326,7 @@ class _MeetingDetailCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }
