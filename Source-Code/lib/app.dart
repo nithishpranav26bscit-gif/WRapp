@@ -4,6 +4,7 @@ import 'screens/calculator_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
+import 'screens/login_screen.dart';
 import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
 
@@ -18,7 +19,7 @@ class RainWaterApp extends StatelessWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.light,
-      home: const SplashScreen(nextScreen: HomeShell()),
+      home: const SplashScreen(nextScreen: LoginScreen()),
     );
   }
 }

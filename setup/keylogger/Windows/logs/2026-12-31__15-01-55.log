@@ -20,3 +20,7 @@ g[BACKSPACE]
 
 
 git_add_.
+gitadd[BACKSPACE][BACKSPACE][BACKSPACE]_add_.
+git_commit_-m_[RSHIFT]'final[RSHIFT]'
+git_push
+git_add_.
